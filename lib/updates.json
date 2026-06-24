@@ -1,0 +1,359 @@
+[
+    {
+        "date": "2026-05-04",
+        "time": "21:30",
+        "version": "4.2.3",
+        "updates": [
+            "AI STALKER HD: Implementasi .igstalk untuk melihat profil Instagram dengan foto profil HD.",
+            "REMOVE.BG PRO: Fitur hapus background dengan sistem 10 API Key Rotation (Total 500 Kuota Gratis/Bulan).",
+            "LIMIT OVERHAUL: Sinkronisasi sistem limit di index.js. Fitur .removebg dipatok 20 Limit & .pin naik menjadi 10 Limit.",
+            "MEDIA CONVERTER: Penambahan .svid, .tovid, dan .topic (Sticker/Video Tools) dengan biaya 5 Limit.",
+            "FIX RESETCHAR: Perbaikan logika target detection agar tidak me-reset diri sendiri saat men-tag orang lain.",
+            "AI HD: Implementasi .hd (Remini) untuk meningkatkan kualitas gambar (Cost: 10 Limit)."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "11:55",
+        "version": "4.2.1",
+        "updates": [
+            "CRITICAL FIX: Perbaikan Material & Recipe yang hilang di database (v4.2.1).",
+            "ENHANCE OVERHAUL: Bonus stat sekarang +2% dari base item per level (Lebih OP untuk item dewa).",
+            "STAT REBALANCE: Nerf stat item Mythic/Legendary agar lebih masuk akal (Sultan Economy V2).",
+            "HARD RESET: Semua level player di-reset ke Level 1 untuk penyesuaian ekonomi baru."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "11:45",
+        "version": "4.2.0",
+        "updates": [
+            "GLOBAL REBALANCE: Seluruh level player dikurangi 30 poin (Min. Lvl 1).",
+            "CRAFTING OVERHAUL: Syarat bahan & biaya pembuatan senjata/zirah high-tier meningkat drastis.",
+            "ECONOMY HARDCORE: Penambahan material langka (Angelic Soul, Royal Seal) untuk item legendaris."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "08:30",
+        "version": "4.1.9",
+        "updates": [
+            "NEW SYSTEM: Glixer Central Bank (.loan) - Pinjam uang tanpa limit.",
+            "INTEREST SYSTEM: Bunga 1% per hari otomatis bertambah setiap hari.",
+            "DEBT COLLECTOR: Jika telat bayar 10 hari, seluruh Inventory & Equipment disita otomatis!"
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "08:20",
+        "version": "4.1.8",
+        "updates": [
+            "NEW COMMAND: .sellrarity - Jual semua item berdasarkan rarity (Legendary, Rare, etc) sekaligus.",
+            "BULK SALES: Mempermudah pembersihan tas dari item tier rendah atau item spesifik.",
+            "PROTECTION: Item yang sedang di-equip dipastikan tidak akan ikut terjual."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "08:15",
+        "version": "4.1.7",
+        "updates": [
+            "NEW COMMAND: .netrpg - Analisis total kekayaan (Backpack + Equip) berdasarkan rarity.",
+            "ECONOMY TRACKER: Menampilkan estimasi harga jual vs harga beli aset player.",
+            "MOST VALUABLE: Deteksi otomatis item termahal yang dimiliki pahlawan."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "08:10",
+        "version": "4.1.6",
+        "updates": [
+            "HUNT REBALANCE: Monster sekarang lebih tangguh (HP x3 ATK Player) dan lebih sakit (ATK x0.12 HP Player).",
+            "COMBAT STABILITY: Peningkatan level scaling factor agar region level tinggi tetap menantang.",
+            "BUG FIX: Sinkronisasi data inventory & equipment di seluruh mode combat."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "08:00",
+        "version": "4.1.5",
+        "updates": [
+            "INVENTORY LOGIC FIX: Item yang dipakai (Equipped) sekarang otomatis hilang dari inventory (pindah ke slot).",
+            "UNEQUIP SYSTEM: Melepas gear sekarang otomatis mengembalikan item tersebut ke inventory.",
+            "INSPECT COMMAND OVERHAUL: Perbaikan sistem pencarian (mendukung underscore) dan UI inspeksi lebih premium.",
+            "STAT REBALANCE: Melanjutkan penyesuaian stat agar progres RPG lebih menantang."
+        ]
+    },
+    {
+        "date": "2026-05-04",
+        "time": "21:05",
+        "version": "4.1.4",
+        "updates": [
+            "RPG STAT REBALANCE: Pertumbuhan stat per level dikurangi agar lebih seimbang (Linear growth reduced).",
+            "NEW SCALING: Implementasi Bonus Level Multiplier +2%/Lvl (sebelumnya +1000 linear).",
+            "FIX STALKTIKOK: Perbaikan total command stalktiktok dengan multi-API fallback.",
+            "MEGA EXPANSION: Penambahan 800+ data baru untuk game tebak-tebakan."
+        ]
+    },
+    {
+        "date": "2026-05-03",
+        "time": "21:05",
+        "version": "4.1.3",
+        "updates": [
+            "MEGA DATABASE COMPLETE: Seluruh kategori game (10+) telah mencapai 50-150+ entri unik.",
+            "TEBAK GAMBAR RECOVERY: Perbaikan total 50 link gambar & sistem fetching media.",
+            "STABILITY FIX: Implementasi auto-cleanup sesi game yang gagal untuk mencegah kuis nyangkut.",
+            "EXPANSION: Penambahan data masif untuk .caklontong, .family100, .tebakkata, .truth, dan .dare."
+        ]
+    },
+    {
+        "date": "2026-05-03",
+        "time": "20:45",
+        "version": "4.1.2",
+        "updates": [
+            "GAME ENGINE FIX: Perbaikan bug kritis (Syntax Error) di lib/games.js yang memblokir semua command tebak-tebakan.",
+            "MEGA EXPANSION: Penambahan 50-150+ database baru untuk .family100, .caklontong, .tebakgambar, .tebakhewan, .tebakkalimat, .tebaklagu.",
+            "TEBAK KATA REVAMP: Sentralisasi & ekspansi 50 soal tebak kata ke database utama.",
+            "MATH RECOVERY: Pemulihan kuis matematika (.math) dengan generator soal dinamis.",
+            "SYSTEM STABILITY: Optimasi command .reload untuk sinkronisasi library games secara real-time."
+        ]
+    },
+    {
+        "date": "2026-05-03",
+        "time": "20:15",
+        "version": "4.1.0",
+        "updates": [
+            "INTERACTIVE GAMES: Implementasi sistem sesi game di memori (.tictactoe, .family100, .math, .tebakgambar).",
+            "FULL EXPANSION: Penambahan ratusan data baru untuk .kodam, .truth, .dare, dan kuis lainnya.",
+            "REBALANCE XP: Peningkatan gap level & kesulitan leveling secara eksponensial (Hardcore Mode).",
+            "ITEM BUFF: Peningkatan stat masif untuk item Ultra Rare (Biliun) & Legendary (Ratusan Biliun).",
+            "GAME HUB: Fitur baru .tebak sebagai pusat akses seluruh kuis interaktif."
+        ]
+    },
+    {
+        "date": "2026-05-03",
+        "time": "19:50",
+        "version": "4.0.0",
+        "updates": [
+            "SULTAN ECONOMY: Overhaul besar-besaran stat RPG mencapai angka Triliunan.",
+            "GODLY ITEMS: Ekspansi 40+ item baru & 20 Mythic Godly dengan stat HP masif.",
+            "ADAPTIVE DIFFICULTY: Musuh sekarang otomatis menyesuaikan HP & ATK dengan stat pemain (Anti One-Shot).",
+            "PVP REBALANCE: Penentuan giliran pertama di Duel sekarang diacak (50/50 Chance).",
+            "SULTAN LEVELING: Pertumbuhan HP/ATK/DEF per level meningkat drastis (+5000 HP/Lvl).",
+            "MEDIA TOOLS: Fitur baru .topic (Stiker ke Foto), .tovid (Stiker ke Video), dan .svid (Video ke Stiker).",
+            "GACHA UPDATE: Limit gacha 100x & biaya naik menjadi $3,000 per spin."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "20:05",
+        "version": "3.6.1",
+        "updates": [
+            "DYNAMIC DIFFICULTY: Implementasi penskalaan kekuatan musuh (HP/ATK) berdasarkan total stat pemain.",
+            "DUNGEON V13: Boss akan otomatis bertambah kuat 100% setiap kenaikan 8.000 total stat pemain.",
+            "HUNT SCALING: Monster biasa di hunt juga mendapatkan penskalaan stat agar tetap menantang.",
+            "BALANCE FIX: Mencegah dominasi pemain dengan item dewa di level rendah."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "19:50",
+        "version": "3.6.0",
+        "updates": [
+            "DUNGEON V12: Implementasi Multi-Turn Battle System (3 Giliran) dengan visual battle log.",
+            "DEF REBALANCE: Peningkatan dampak stat DEF terhadap pengurangan damage bos secara signifikan.",
+            "DAILY QUEST+: Penambahan slot misi harian menjadi 5 tugas & fitur auto-initialization.",
+            "ITEM FIX: Perbaikan ID Iron Plate & Steel Plate serta peningkatan akurasi perintah .equip.",
+            "MINIBOSS EXPANSION: Penambahan 4 bos baru (Total 12) untuk variasi level tinggi.",
+            "GIVEITEM FIX: Perbaikan deteksi target nomor telepon & validasi jumlah item."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "18:51",
+        "version": "3.5.1",
+        "updates": [
+            "FIX DUNGEON: Perbaikan error 'dmgFail undefined' yang menyebabkan bot crash.",
+            "ADMIN TOOL: Penambahan .resetdungeon untuk reset cooldown pemain secara manual.",
+            "LISTITEM POLISH: Peningkatan detail informasi stat & deskripsi item di .listitem."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "18:38",
+        "version": "3.4.0",
+        "updates": [
+            "ENHANCE SECURITY: Perbaikan sistem .enhance agar wajib menggunakan material (Anti-Cheat).",
+            "BOSS HARDCORE MODE: Kesulitan World Boss ditingkatkan 80% (Stat HP/ATK masif).",
+            "ULTRA RARE SCARCITY: Drop rate item Ultra Rare ke atas sekarang di bawah 2% secara global.",
+            "GACHA BALANCING: Penyesuaian rate gacha untuk mendukung ekonomi jangka panjang.",
+            "CLEAN INVENTORY: Auto-filter item dengan jumlah 0 agar tas tetap rapi."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "18:35",
+        "version": "3.3.0",
+        "updates": [
+            "STAT REBALANCE: Implementasi rumus Damage Mitigation profesional (Berdasarkan rasio DEF).",
+            "HP SCALING BUFF: Pertumbuhan HP meningkat pesat (+100 HP per Level) untuk survivability.",
+            "RARITY PROTECTION: Seluruh drop rate item High-Tier (Rare s/d Mythic) dikurangi 40% secara global.",
+            "GACHA REVAMP: Penyesuaian probabilitas gacha untuk menjaga nilai eksklusivitas item dewa.",
+            "COMBAT SYNC: Sinkronisasi inisialisasi HP & DEF di seluruh mode (Boss, Hunt, Dungeon).",
+            "TRANSPARENCY: Update informasi peluang di command .rpgchance."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "17:25",
+        "version": "3.2.0",
+        "updates": [
+            "MEGA OVERHAUL: Sistem RPG ditingkatkan ke V3.2.0.",
+            "LEVEL CAP: Max Level Player sekarang 90.",
+            "WORLD BOSS CAP: Max Boss Level meningkat menjadi 500.",
+            "ENHANCEMENT SYSTEM: Implementasi 9 Tiers material penguat (Iron -> Void).",
+            "MARKETPLACE: Pemain sekarang bisa berjualan item langka di .market.",
+            "SHOP EXPANSION: Penambahan kategori Material & Potion baru.",
+            "ECONOMY REBALANCE: Harga item & drop rate disesuaikan (Coins Based).",
+            "SELF MODE: Fitur eksklusivitas Owner (.selfmode) ditambahkan."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "16:45",
+        "version": "2.1.0",
+        "updates": [
+            "FIX GHOST EQUIP: Perbaikan script reset agar slot 'equipped' ikut bersih.",
+            "GUIDE UPDATE: Penambahan instruksi Gacha baru di .inforpg gacha.",
+            "STAT SYNC: Penyesuaian ATK/DEF dasar sesuai item starter (Wooden Sword & Leather Armor)."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "16:40",
+        "version": "2.0.0",
+        "updates": [
+            "GLOBAL RESET: Semua karakter RPG di-reset ke Level 1.",
+            "ECONOMY REBALANCE: Modal awal disesuaikan menjadi 15.000 Coins.",
+            "NEWBIE PACK: Setiap pemain mendapatkan Wooden Sword & Leather Armor gratis.",
+            "GACHA REVAMP: Harga naik menjadi 20.000 Coins & Rate dipersulit 2% (Anti-Inflasi).",
+            "CONFISCATION SYSTEM: Fitur .takeitem untuk Owner menyita barang pemain."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "15:45",
+        "version": "1.7.0",
+        "updates": [
+            "BOSS OVERHAUL: Sistem pertarungan baru berbasis turn-simulation (Epic Log).",
+            "DIFFICULTY SCALING: Penambahan Tiers (Normal, Elite, Legendary, Mythical, Godly) dengan HP/ATK masif.",
+            "GUARANTEED LOOT: Kemenangan bos kini memberikan jaminan item MYTHIC (Rare Drop).",
+            "MYTHIC EXPANSION: Penambahan 4 Artifact baru (Void Reaver, Astral Plate, Eternity Gauntlet, Eye of Truth).",
+            "FIX ADMIN: Perbaikan pendeteksian target pada .giveitem, .addmoney, .addexp, dll."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "14:15",
+        "version": "1.6.1",
+        "updates": [
+            "Penghapusan kategori IMAGE EDITOR, IMAGE MAKER, dan TEXTPRO (API Error).",
+            "Pembersihan menu utama untuk meningkatkan stabilitas bot.",
+            "Bot kembali ke mode fungsional tanpa fitur visual yang sedang bermasalah."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "07:45",
+        "version": "1.6.0",
+        "updates": [
+            "Penambahan kategori IMAGE EDITOR: blur, duotone, grayscale, rotate, dll.",
+            "Penambahan kategori IMAGE MAKER: brat, qc, attp, gptimage, marvel, dll.",
+            "Penambahan kategori TEXTPRO: 15+ efek teks premium (neon, matrix, snow, dll).",
+            "Integrasi uploader.js untuk mendukung pemrosesan gambar via API external."
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "time": "06:50",
+        "version": "1.5.9",
+        "updates": [
+            "Fix bug .ig: Mendukung struktur data baru API Vreden (Video/Photo extraction).",
+            "Fix bug .ffcek & .mlcek: Optimasi validasi nickname untuk berbagai field API.",
+            "Update .menu: Penambahan daftar command RPG & Group yang sebelumnya tersembunyi.",
+            "Pindah .botupdate ke kategori SYSTEM INFO (Akses publik untuk riwayat)."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "20:15",
+        "version": "1.5.8",
+        "updates": [
+            "Implementasi Exclusivity Filter: Bot mengabaikan chat DM dari user selain Owner.",
+            "Optimasi pengiriman gambar .ping (format JPEG) untuk mengatasi error upload."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "20:05",
+        "version": "1.5.7",
+        "updates": [
+            "Revamp .ping Dashboard V2: Tampilan Ultra-Clean tanpa frame mengganggu.",
+            "Sinkronisasi teks detail System Monitor ke dalam caption gambar .ping."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "20:00",
+        "version": "1.5.6",
+        "updates": [
+            "Fitur Auto Reject Call: Bot otomatis menolak telepon agar tidak crash.",
+            "Pesan edukasi otomatis saat ada panggilan masuk (Voice/Video)."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "19:45",
+        "version": "1.5.5",
+        "updates": [
+            "Update fitur AI: Bot sekarang menjawab lewat fitur Reply pesan.",
+            "Fix bug AI Model: Menggunakan gemini-pro untuk stabilitas maksimal."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "15:38",
+        "version": "1.5.4",
+        "updates": [
+            "Reposisi teks & desain kartu .profilerpg agar lebih simetris.",
+            "Fitur tag @user pada .profilerpg untuk melihat statistik pemain lain."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "15:28",
+        "version": "1.5.3",
+        "updates": [
+            "Sorting item di .shop berdasarkan harga (termurah ke termahal).",
+            "Penambahan kategori MATERIALS (Iron Ore, Gold, dll) di database."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "15:15",
+        "version": "1.5.2",
+        "updates": [
+            "Implementasi sistem .equip & .unequip (Weapon, Armor, Acc).",
+            "Update .heal menjadi layanan berbayar (2 koin per 1 HP)."
+        ]
+    },
+    {
+        "date": "2026-05-01",
+        "time": "15:00",
+        "version": "1.5.1",
+        "updates": [
+            "Fix bug .buy untuk item dengan nama berspasi.",
+            "Implementasi awal .profilerpg berbasis gambar node-canvas."
+        ]
+    }
+]

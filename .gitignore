@@ -1,0 +1,39 @@
+# ============================
+# GLIXER BOT - .gitignore
+# ============================
+
+# --- WAJIB DIKECUALIKAN ---
+
+# 1. Session WhatsApp (kunci akun WA Anda!)
+session/
+
+# 2. Database (data privat 41 user)
+database.json
+
+# 3. File environment (API keys)
+.env
+.env.*
+
+# 4. Cookies (bisa dipakai untuk akses akun)
+cookies.txt
+
+# 5. File temporary & media download
+tmp/
+
+# 6. Node modules (bisa di-install ulang)
+node_modules/
+
+# 7. Scratch / file tes pribadi
+scratch/
+
+# 8. Log files
+*.log
+logs/
+
+# --- OPSIONAL (tergantung preferensi) ---
+
+# File memori pribadi
+MEMORY_PACK.md
+
+# Lock file (bisa di-generate ulang)
+# package-lock.json

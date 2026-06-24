@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith | Omnipresence v11.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Outfit:wght@400;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], outfit: ['Outfit', 'sans-serif'] },
+                    colors: { 
+                        zenith: { DEFAULT: 'var(--zenith-color, #6366f1)', 500: 'var(--zenith-color, #6366f1)', 600: '#4f46e5' },
+                        onyx: { 50: '#f8f8f8', 100: '#f1f1f1', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b', 950: '#080808' } 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { --zenith-color: #6366f1; }
+        body { background: #080808; color: #f1f1f1; scroll-behavior: smooth; overflow: hidden; }
+        .zen-glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(50px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .squircle { border-radius: 2.5rem; }
+        .sidebar-link { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; opacity: 0.5; }
+        .sidebar-link.active { background: #f1f1f1; color: #080808; border-radius: 1.5rem; opacity: 1; }
+        .tab-content { display: none; height: 100%; overflow-y: auto; padding-bottom: 10rem; }
+        .tab-content.active { display: block; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .terminal-box { font-family: 'Courier New', Courier, monospace; background: rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.03); }
+        .inventory-card { background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .inventory-card:hover { transform: translateY(-5px) scale(1.02); border-color: var(--zenith-color); box-shadow: 0 10px 30px -10px var(--zenith-color); }
+        .holographic-btn { position: relative; overflow: hidden; }
+        .holographic-btn::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(45deg); transition: 0.5s; }
+        .holographic-btn:hover::after { left: 100%; }
+        .progress-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-80 p-10 flex flex-col gap-12 border-r border-white/5 bg-[#080808] z-50">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-white rounded-[1.5rem] flex items-center justify-center shadow-2xl shadow-white/5"><i data-lucide="zap" class="w-7 h-7 text-black"></i></div>
+            <div>
+                <h1 class="text-2xl font-black italic tracking-tighter font-outfit uppercase leading-none">Zenith</h1>
+                <p class="text-[8px] font-black tracking-[0.4em] text-zenith uppercase mt-1">Omnipresence v11.0</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-2">
+            <div onclick="showTab('overview')" id="nav-overview" class="sidebar-link active p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="layout-grid" class="w-4 h-4"></i> Overview</div>
+            <div onclick="showTab('broadcast')" id="nav-broadcast" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="send" class="w-4 h-4"></i> Broadcast</div>
+            <div onclick="showTab('signals')" id="nav-signals" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="radio" class="w-4 h-4"></i> Signal Stream</div>
+            <div onclick="showTab('users')" id="nav-users" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="users" class="w-4 h-4"></i> Node Registry</div>
+            <div onclick="showTab('groups')" id="nav-groups" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="shield" class="w-4 h-4"></i> Guardian</div>
+            <div onclick="showTab('economy')" id="nav-economy" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="wallet" class="w-4 h-4"></i> Economy</div>
+            <div onclick="showTab('ai')" id="nav-ai" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="brain" class="w-4 h-4"></i> Neural Eng.</div>
+            <div onclick="showTab('settings')" id="nav-settings" class="sidebar-link p-5 flex items-center gap-5 text-[10px] font-black uppercase tracking-widest"><i data-lucide="settings" class="w-4 h-4"></i> Protocol</div>
+        </nav>
+        
+        <div class="zen-glass p-8 rounded-[3rem] space-y-6">
+            <div class="flex justify-between items-center"><p class="text-[8px] font-black uppercase text-onyx-500 tracking-widest">Health Matrix</p><div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_15px_#10b981]"></div></div>
+            <div class="space-y-3">
+                <div class="flex justify-between text-[9px] font-black uppercase"><span class="text-onyx-600 italic">RAM:</span> <span id="health-ram" class="text-zenith">0 MB</span></div>
+                <div class="flex justify-between text-[9px] font-black uppercase"><span class="text-onyx-600 italic">CPU:</span> <span id="health-cpu" class="text-emerald-400">0.00</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-[#0a0a0a] relative overflow-hidden flex flex-col">
+        <!-- Top Bar -->
+        <div class="p-10 border-b border-white/5 flex items-center justify-between z-10 bg-[#080808]/90 backdrop-blur-3xl">
+            <div class="relative w-[500px] group">
+                <i data-lucide="search" class="absolute left-8 top-1/2 -translate-y-1/2 w-4 h-4 text-onyx-600 group-focus-within:text-zenith transition-colors"></i>
+                <input type="text" id="global-search" oninput="doSearch()" placeholder="Strategic Search Matrix..." class="w-full bg-white/5 border border-white/5 rounded-3xl py-5 pl-16 pr-8 text-[11px] font-black uppercase outline-none focus:border-zenith/30 transition-all tracking-widest">
+                <div id="search-results" class="absolute top-full left-0 right-0 mt-6 zen-glass rounded-[3rem] p-8 hidden space-y-8 z-[100] shadow-2xl"></div>
+            </div>
+            <div class="flex items-center gap-10">
+                <div class="flex flex-col items-end"><p class="text-[8px] font-black text-onyx-500 uppercase">Synchronized Uptime</p><p id="sys-uptime" class="text-xs font-black text-emerald-500 uppercase italic">00:00:00</p></div>
+                <div class="flex gap-4">
+                    <button onclick="changeColor('#6366f1')" class="w-6 h-6 rounded-full bg-[#6366f1] border-2 border-white/10 hover:scale-125 transition-all"></button>
+                    <button onclick="changeColor('#f43f5e')" class="w-6 h-6 rounded-full bg-[#f43f5e] border-2 border-white/10 hover:scale-125 transition-all"></button>
+                    <button onclick="changeColor('#10b981')" class="w-6 h-6 rounded-full bg-[#10b981] border-2 border-white/10 hover:scale-125 transition-all"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 w-full p-16 overflow-y-auto custom-scroll relative">
+            <!-- Overview -->
+            <div id="tab-overview" class="tab-content active space-y-16">
+                <header><div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Absolute Oversight</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Monarch</h2></div></header>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                    <div class="zen-glass squircle p-10"><div class="space-y-8"><div class="w-14 h-14 rounded-[1.5rem] bg-zenith flex items-center justify-center shadow-2xl shadow-zenith/20"><i data-lucide="users" class="w-7 h-7 text-white"></i></div><div><p class="text-[10px] font-black uppercase tracking-widest text-onyx-500 mb-1">Total Nodes</p><h3 id="stat-users" class="text-5xl font-black italic tracking-tighter">0</h3></div></div></div>
+                    <div class="zen-glass squircle p-10"><div class="space-y-8"><div class="w-14 h-14 rounded-[1.5rem] bg-emerald-500 flex items-center justify-center shadow-2xl shadow-emerald-500/20"><i data-lucide="activity" class="w-7 h-7 text-white"></i></div><div><p class="text-[10px] font-black uppercase tracking-widest text-onyx-500 mb-1">Total Signals</p><h3 id="stat-messages" class="text-5xl font-black italic tracking-tighter">0</h3></div></div></div>
+                    <div class="zen-glass squircle p-10"><div class="space-y-8"><div class="w-14 h-14 rounded-[1.5rem] bg-rose-500 flex items-center justify-center shadow-2xl shadow-rose-500/20"><i data-lucide="network" class="w-7 h-7 text-white"></i></div><div><p class="text-[10px] font-black uppercase tracking-widest text-onyx-500 mb-1">Clusters</p><h3 id="stat-groups" class="text-5xl font-black italic tracking-tighter">0</h3></div></div></div>
+                    <div class="zen-glass squircle p-10"><div class="space-y-8"><div class="w-14 h-14 rounded-[1.5rem] bg-onyx-800 flex items-center justify-center shadow-2xl"><i data-lucide="eye" class="w-7 h-7 text-white"></i></div><div><p class="text-[10px] font-black uppercase tracking-widest text-onyx-500 mb-1">Matrix Health</p><h3 id="stat-cpu-load" class="text-5xl font-black italic tracking-tighter">0.00</h3></div></div></div>
+                </div>
+            </div>
+
+            <!-- Broadcast -->
+            <div id="tab-broadcast" class="tab-content space-y-16">
+                <header><div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Supreme Communication Engine</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Broadcast</h2></div></header>
+                <div id="bc-progress-container" class="hidden zen-glass squircle p-12 space-y-6 max-w-5xl"><div class="flex justify-between items-center"><p class="text-xs font-black uppercase tracking-widest italic">Transmission Progress</p><p id="bc-progress-text" class="text-sm font-black text-zenith">0 / 0</p></div><div class="w-full bg-white/5 h-4 rounded-full overflow-hidden"><div id="bc-progress-bar" class="progress-fill h-full bg-zenith shadow-[0_0_20px_var(--zenith-color)]" style="width: 0%"></div></div><p id="bc-last-target" class="text-[10px] text-onyx-600 font-bold uppercase truncate"></p></div>
+                <div class="zen-glass squircle p-16 space-y-12 max-w-5xl">
+                    <div class="grid grid-cols-3 gap-6">
+                        <button onclick="setBroadcastType('all_groups')" id="bc-all-groups" class="p-6 rounded-[2rem] border border-white/5 text-[10px] font-black uppercase tracking-widest hover:border-zenith transition-all bg-white/5 active">All Clusters</button>
+                        <button onclick="setBroadcastType('selected_groups')" id="bc-selected-groups" class="p-6 rounded-[2rem] border border-white/5 text-[10px] font-black uppercase tracking-widest hover:border-zenith transition-all">Select Clusters</button>
+                        <button onclick="setBroadcastType('selected_users')" id="bc-selected-users" class="p-6 rounded-[2rem] border border-white/5 text-[10px] font-black uppercase tracking-widest hover:border-zenith transition-all">Select Nodes</button>
+                    </div>
+                    <div id="bc-selection-box" class="hidden space-y-6">
+                        <div class="flex justify-between items-center"><h4 class="text-xs font-black uppercase text-onyx-600 tracking-widest">Identify Targets</h4><div class="flex gap-4"><button onclick="selectAllTargets(true)" class="text-[10px] font-black text-emerald-400 uppercase">Select All</button><button onclick="selectAllTargets(false)" class="text-[10px] font-black text-rose-400 uppercase">Deselect All</button></div></div>
+                        <div id="bc-targets-list" class="grid grid-cols-2 gap-4 max-h-[300px] overflow-y-auto pr-4 custom-scroll"></div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <div class="space-y-6"><h4 class="text-xs font-black uppercase text-onyx-600 tracking-widest italic">Signal Payload (Text)</h4><textarea id="bc-message" class="w-full bg-black/40 border border-white/5 rounded-[2.5rem] p-10 text-lg font-bold h-64 outline-none focus:border-zenith/30 leading-relaxed shadow-inner" placeholder="Enter Absolute Directive..."></textarea></div>
+                        <div class="space-y-6"><h4 class="text-xs font-black uppercase text-onyx-600 tracking-widest italic">Visual Asset (Image URL)</h4><input type="text" id="bc-image-url" class="w-full bg-black/40 border border-white/5 rounded-3xl p-6 text-sm font-bold outline-none focus:border-zenith/30" placeholder="https://image.url/asset.jpg"><div class="zen-glass rounded-3xl h-44 flex items-center justify-center text-onyx-800 italic uppercase text-[10px] font-black">Visual Asset Preview</div></div>
+                    </div>
+                    <button onclick="executeBroadcast()" id="bc-execute-btn" class="w-full py-8 bg-white text-black rounded-[2.5rem] font-black uppercase tracking-[0.4em] text-sm hover:bg-zenith hover:text-white transition-all shadow-2xl holographic-btn">Execute Global Transmission</button>
+                </div>
+            </div>
+
+            <!-- Signals -->
+            <div id="tab-signals" class="tab-content space-y-16">
+                <header><div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Intercepted Neural Signals</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Signals</h2></div></header>
+                <div class="terminal-box rounded-[3.5rem] p-12 h-[700px] overflow-y-auto custom-scroll flex flex-col gap-6" id="signals-content"></div>
+            </div>
+
+            <!-- Node Registry -->
+            <div id="tab-users" class="tab-content space-y-16">
+                <header class="flex justify-between items-end">
+                    <div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Node Registry Matrix</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Registry</h2></div>
+                    <div class="flex gap-4"><button onclick="pruneUsersByBalance()" class="px-8 py-5 bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-3xl text-[10px] font-black uppercase tracking-widest">Economic Pruning</button><input type="text" id="user-search" oninput="updateUserTable()" placeholder="Identify Node..." class="zen-glass px-10 py-5 rounded-3xl text-[11px] font-black uppercase outline-none focus:border-zenith/50 w-[300px] tracking-widest"></div>
+                </header>
+                <div class="zen-glass squircle overflow-hidden"><table class="w-full text-left text-[11px] font-black uppercase"><thead class="border-b border-white/5 text-onyx-600 tracking-[0.3em]"><tr><th class="p-10">Node ID / Alias</th><th class="p-10">Economic Mass</th><th class="p-10">Exp Status</th><th class="p-10">Authority</th><th class="p-10 text-right">Control</th></tr></thead><tbody id="user-table"></tbody></table></div>
+            </div>
+
+            <!-- Guardian -->
+            <div id="tab-groups" class="tab-content space-y-16">
+                <header class="flex justify-between items-end">
+                    <div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Strategic Cluster Oversight</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Guardian</h2></div>
+                    <button onclick="syncAllGroups()" class="px-10 py-5 bg-white text-black rounded-3xl font-black uppercase text-[11px] tracking-widest hover:bg-zenith hover:text-white transition-all shadow-2xl flex items-center gap-3 italic"><i data-lucide="refresh-ccw" class="w-4 h-4"></i> Discovery All Subjects</button>
+                </header>
+                <div id="group-list" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+            </div>
+
+            <!-- Economy -->
+            <div id="tab-economy" class="tab-content space-y-16">
+                <header class="flex justify-between items-end">
+                    <div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">Economic Intelligence & Market Control</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Economy</h2></div>
+                    <button onclick="injectMarketAsset()" class="px-10 py-5 bg-emerald-500 text-white rounded-3xl font-black uppercase text-[11px] tracking-widest hover:shadow-[0_0_30px_#10b981] transition-all">Inject Market Asset</button>
+                </header>
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-12"><div class="zen-glass squircle p-12 space-y-10"><h3 class="text-2xl font-black italic uppercase tracking-tighter text-onyx-500">Live Market Protocol</h3><div id="market-list" class="space-y-4"></div></div><div class="zen-glass squircle p-12 space-y-10"><h3 class="text-2xl font-black italic uppercase tracking-tighter text-onyx-500">Active Bounties</h3><div id="bounty-list" class="space-y-4"></div></div></div>
+            </div>
+
+            <!-- Neural Engineering -->
+            <div id="tab-ai" class="tab-content space-y-16">
+                <header><div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">AI Neural Persona Configuration</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Neural Eng.</h2></div></header>
+                <div id="persona-list" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+            </div>
+
+            <!-- Protocol -->
+            <div id="tab-settings" class="tab-content space-y-16">
+                <header><div><p class="text-[11px] font-black text-onyx-500 uppercase tracking-[0.5em] mb-2">System Protocol & Core Config</p><h2 class="text-7xl font-black italic tracking-tighter uppercase font-outfit leading-none">Protocol</h2></div></header>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="zen-glass squircle p-12 space-y-10"><h3 class="text-3xl font-black italic uppercase tracking-tighter font-outfit">Core Identity</h3><div class="space-y-6"><div class="space-y-2"><label class="text-[10px] font-black uppercase text-onyx-600 tracking-widest italic">Bot Name</label><input type="text" id="set-botName" class="w-full bg-white/5 border border-white/5 p-6 rounded-3xl outline-none font-black text-lg"></div><div class="space-y-2"><label class="text-[10px] font-black uppercase text-onyx-600 tracking-widest italic">Owner Name</label><input type="text" id="set-ownerName" class="w-full bg-white/5 border border-white/5 p-6 rounded-3xl outline-none font-black text-lg"></div><button onclick="saveSettings()" class="w-full py-6 bg-white text-black rounded-3xl font-black uppercase tracking-widest hover:bg-zenith transition-all">Apply Identity Protocol</button></div></div>
+                    <div class="zen-glass squircle p-12 space-y-10"><h3 class="text-3xl font-black italic uppercase tracking-tighter font-outfit">Integrity</h3><div class="p-10 border border-dashed border-white/10 rounded-[3rem] text-center space-y-4"><i data-lucide="database" class="w-16 h-16 mx-auto text-onyx-800"></i><p class="text-[10px] font-black uppercase tracking-widest">Database Backup Matrix</p><a href="/api/backup/download" class="block w-full py-6 bg-zenith text-white rounded-3xl font-black uppercase tracking-widest text-center shadow-2xl">Download Backup</a></div><button onclick="restartSystem()" class="w-full py-6 bg-rose-500/10 text-rose-500 border border-rose-500/20 rounded-3xl font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all">Hard Reset (Restart)</button></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- USER MODAL -->
+    <div id="user-modal" class="fixed inset-0 z-[100] modal-blur hidden flex items-center justify-center p-12">
+        <div class="zen-glass rounded-[4rem] w-full max-w-6xl p-16 space-y-16 relative overflow-hidden shadow-[0_0_150px_rgba(0,0,0,0.5)]">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-zenith via-rose-500 to-emerald-500"></div>
+            <div class="flex justify-between items-start"><div><p id="modal-user-id" class="text-[11px] font-black text-zenith uppercase tracking-[0.4em] mb-2">NODE ID: 00000000</p><h2 id="modal-user-name" class="text-6xl font-black italic tracking-tighter uppercase font-outfit">Modify Node</h2></div><button onclick="closeUserModal()" class="p-5 hover:bg-white/10 rounded-3xl transition-all"><i data-lucide="x" class="w-8 h-8"></i></button></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="space-y-12"><div class="grid grid-cols-2 gap-8"><div class="space-y-4"><label class="text-[10px] font-black uppercase text-onyx-600 tracking-widest italic">Node Wealth (Rp)</label><input type="number" id="edit-money" class="w-full bg-white/5 border border-white/5 p-6 rounded-3xl outline-none font-black text-emerald-400 text-3xl tracking-tighter"></div><div class="space-y-4"><label class="text-[10px] font-black uppercase text-onyx-600 tracking-widest italic">Node Exp (XP)</label><input type="number" id="edit-xp" class="w-full bg-white/5 border border-white/5 p-6 rounded-3xl outline-none font-black text-zenith text-3xl tracking-tighter"></div></div><div class="p-10 bg-white/5 rounded-[3rem] border border-white/5 flex items-center justify-between"><div class="text-2xl font-black italic uppercase tracking-tighter">Lockdown Authorization</div><input type="checkbox" id="edit-banned" class="w-16 h-8 rounded-full appearance-none bg-onyx-800 checked:bg-rose-500 relative transition-all cursor-pointer before:content-[''] before:absolute before:w-6 before:h-6 before:bg-white before:rounded-full before:top-1 before:left-1 checked:before:left-9 before:transition-all"></div></div>
+                <div class="space-y-8 flex flex-col h-full"><div class="flex justify-between items-center"><h4 class="text-sm font-black italic uppercase text-onyx-500 tracking-widest">Neural Inventory Matrix</h4><button onclick="addItem()" class="px-8 py-4 bg-white text-black rounded-3xl text-[10px] font-black uppercase tracking-widest hover:bg-zenith hover:text-white transition-all shadow-2xl">+ Inject Asset</button></div><div id="inventory-list" class="grid grid-cols-2 gap-6 max-h-[350px] overflow-y-auto pr-4 custom-scroll"></div></div>
+            </div>
+            <button onclick="saveUserChanges()" class="w-full py-10 bg-white text-black rounded-[3rem] font-black uppercase tracking-[0.5em] text-sm hover:bg-zenith hover:text-white transition-all shadow-2xl holographic-btn">Execute Node Re-Sync</button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let charts = {}; let activeTab = 'overview'; let currentUser = null; let itemRegistry = {}; let broadcastTarget = 'all_groups'; let selectedTargets = []; let isBroadcasting = false;
+
+        const TYPE_EMOJIS = { potion: '🧪', sword: '⚔️', axe: '🪓', shield: '🛡️', gold: '💰', food: '🍱', crate: '📦' };
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            const tab = document.getElementById('tab-' + id);
+            if (tab) tab.classList.add('active');
+            const nav = document.getElementById('nav-' + id);
+            if (nav) nav.classList.add('active');
+            activeTab = id;
+            refreshData(id);
+        }
+
+        async function refreshData(tab = activeTab) {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                itemRegistry = data.itemRegistry.reduce((acc, it) => { acc[it.id] = it; return acc; }, {});
+                document.getElementById('health-ram').innerText = data.health.ram;
+                document.getElementById('health-cpu').innerText = data.health.cpu;
+                if (document.getElementById('stat-users')) document.getElementById('stat-users').innerText = data.users;
+                if (document.getElementById('stat-messages')) document.getElementById('stat-messages').innerText = data.totalMessages;
+                if (document.getElementById('stat-groups')) document.getElementById('stat-groups').innerText = data.groups;
+                if (document.getElementById('stat-cpu-load')) document.getElementById('stat-cpu-load').innerText = data.health.cpu;
+                const uptime = data.uptime;
+                document.getElementById('sys-uptime').innerText = `${Math.floor(uptime/3600)}h ${Math.floor((uptime%3600)/60)}m ${Math.floor(uptime%60)}s`;
+                handleBroadcastStatus(data.broadcastStatus);
+                if (tab === 'overview') initCharts(data);
+                if (tab === 'users') updateUserTable();
+                if (tab === 'signals') updateSignals();
+                if (tab === 'groups') updateGroupList();
+                if (tab === 'economy') updateEconomy();
+                if (tab === 'ai') updateAI();
+                if (tab === 'settings') updateSettingsUI(data.settings);
+            } catch (e) { console.error('Connection Lost:', e); }
+        }
+
+        function handleBroadcastStatus(status) {
+            const container = document.getElementById('bc-progress-container');
+            const bar = document.getElementById('bc-progress-bar');
+            const text = document.getElementById('bc-progress-text');
+            const last = document.getElementById('bc-last-target');
+            const btn = document.getElementById('bc-execute-btn');
+            if (!container) return;
+            if (status.active) {
+                isBroadcasting = true;
+                container.classList.remove('hidden');
+                const pct = (status.current / status.total) * 100;
+                bar.style.width = pct + '%';
+                text.innerText = `${status.current} / ${status.total}`;
+                last.innerText = `LAST SIGNAL: ${status.lastTarget}`;
+                btn.disabled = true; btn.innerText = 'TRANSMISSION IN PROGRESS...'; btn.classList.add('opacity-50');
+            } else {
+                if (isBroadcasting) { isBroadcasting = false; Swal.fire('Broadcast Finished', `Success: ${status.success}, Failed: ${status.failed}`, 'success'); }
+                container.classList.add('hidden'); btn.disabled = false; btn.innerText = 'EXECUTE GLOBAL TRANSMISSION'; btn.classList.remove('opacity-50');
+            }
+        }
+
+        async function updateSignals() {
+            const res = await fetch('/api/messages/logs'); const logs = await res.json();
+            document.getElementById('signals-content').innerHTML = logs.map(l => `
+                <div class="zen-glass p-8 rounded-[2.5rem] border border-white/5 flex gap-8 items-start hover:border-zenith/20 transition-all">
+                    <div class="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-xl font-bold font-outfit uppercase">${l.pushName?.slice(0, 1) || 'U'}</div>
+                    <div class="flex-1 space-y-2"><div class="flex justify-between items-center"><p class="text-sm font-black italic uppercase tracking-tighter">${l.pushName || 'Unknown Node'}</p><p class="text-[8px] font-black text-onyx-600 uppercase">${l.time}</p></div><p class="text-onyx-400 text-[13px] leading-relaxed">${l.body || '<span class="italic text-onyx-800">[SIGNAL_VOID]</span>'}</p></div>
+                </div>`).reverse().join('') || '<div class="h-full flex items-center justify-center text-[10px] font-black uppercase text-onyx-800 italic">No Intercepted Signals</div>';
+        }
+
+        async function updateUserTable() {
+            const res = await fetch('/api/users'); let users = await res.json();
+            const search = document.getElementById('user-search').value.toLowerCase();
+            if (search) users = users.filter(u => u.name?.toLowerCase().includes(search) || u.id.includes(search));
+            document.getElementById('user-table').innerHTML = users.slice(0, 50).map(u => `
+                <tr class="border-b border-white/5 hover:bg-white/5 transition-all group">
+                    <td class="p-10"><p class="text-sm font-black italic tracking-tighter uppercase">${u.name}</p><p class="text-[9px] text-onyx-700 font-bold uppercase tracking-widest">${u.id}</p></td>
+                    <td class="p-10 font-black text-emerald-400 italic tracking-tighter font-outfit">Rp ${u.money?.toLocaleString() || 0}</td>
+                    <td class="p-10 font-black text-zenith italic tracking-tighter font-outfit">${u.xp?.toLocaleString() || 0} XP</td>
+                    <td class="p-10"><span class="px-5 py-2 border border-white/5 rounded-2xl text-[8px] font-black tracking-widest ${u.banned ? 'bg-rose-500/10 text-rose-500' : 'bg-emerald-500/10 text-emerald-500'}">● ${u.banned ? 'LOCKDOWN' : 'SECURED'}</span></td>
+                    <td class="p-10 text-right"><button onclick="openUserModal('${u.id}')" class="p-5 bg-white/5 rounded-[1.5rem] hover:bg-zenith hover:text-white transition-all opacity-0 group-hover:opacity-100 shadow-2xl"><i data-lucide="edit-3" class="w-6 h-6"></i></button></td>
+                </tr>`).join('');
+            lucide.createIcons();
+        }
+
+        async function updateAI() {
+            const res = await fetch('/api/ai/personas'); const personas = await res.json();
+            document.getElementById('persona-list').innerHTML = Object.entries(personas).map(([key, val]) => `
+                <div class="zen-glass p-12 rounded-[4rem] space-y-10 border border-white/5">
+                    <div class="flex justify-between items-center"><h4 class="text-3xl font-black italic uppercase tracking-tighter font-outfit">${key} Protocol</h4><div class="w-4 h-4 bg-zenith rounded-full shadow-[0_0_20px_var(--zenith-color)]"></div></div>
+                    <div class="space-y-4"><label class="text-[10px] font-black uppercase text-onyx-600 tracking-widest italic">Core Instruction Matrix</label><textarea id="persona-${key}" class="w-full bg-black/40 border border-white/5 p-8 rounded-[2rem] text-sm font-bold h-64 outline-none focus:border-zenith/30 leading-relaxed">${val}</textarea></div>
+                    <button onclick="savePersona('${key}')" class="w-full py-6 bg-white text-black rounded-3xl font-black uppercase tracking-widest hover:bg-zenith hover:text-white transition-all shadow-2xl">Execute Neural Update</button>
+                </div>`).join('');
+        }
+
+        async function savePersona(key) {
+            const instruction = document.getElementById('persona-' + key).value;
+            await fetch('/api/ai/personas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, instruction }) });
+            Swal.fire({ title: 'Neural Matrix Updated', icon: 'success', background: '#111', color: '#fff', toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
+        }
+
+        function updateSettingsUI(s) {
+            if (document.getElementById('set-botName')) document.getElementById('set-botName').value = s.botName || '';
+            if (document.getElementById('set-ownerName')) document.getElementById('set-ownerName').value = s.ownerName || '';
+        }
+
+        async function saveSettings() {
+            const updates = { botName: document.getElementById('set-botName').value, ownerName: document.getElementById('set-ownerName').value };
+            await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updates) });
+            Swal.fire('Protocol Applied', 'System identity re-synced.', 'success');
+        }
+
+        async function restartSystem() {
+            const res = await Swal.fire({ title: 'Initiate Hard Reset?', text: 'The node will be temporarily offline.', icon: 'warning', showCancelButton: true, background: '#111', color: '#fff' });
+            if (res.isConfirmed) { await fetch('/api/admin/restart', { method: 'POST' }); Swal.fire('Restarting...', 'Please wait 5-10 seconds.', 'info'); }
+        }
+
+        async function doSearch() {
+            const q = document.getElementById('global-search').value; const res = document.getElementById('search-results');
+            if (q.length < 2) { res.classList.add('hidden'); return; }
+            const api = await fetch('/api/search?q=' + q).then(r => r.json());
+            res.classList.remove('hidden');
+            res.innerHTML = `
+                <div class="space-y-6"><h5 class="text-[10px] font-black uppercase text-onyx-600 tracking-widest">Nodes</h5>${api.users.map(u => `<div onclick="openUserModal('${u.id}')" class="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-zenith/30 transition-all flex justify-between items-center cursor-pointer"><span class="text-[11px] font-black uppercase italic">${u.name}</span><span class="text-[10px] text-onyx-600">${u.id}</span></div>`).join('') || '<p class="text-[10px] text-onyx-800 italic uppercase">No Nodes Found</p>'}</div>
+                <div class="space-y-6"><h5 class="text-[10px] font-black uppercase text-onyx-600 tracking-widest">Clusters</h5>${api.groups.map(g => `<div class="p-4 bg-white/5 rounded-2xl border border-white/5 flex justify-between items-center"><span class="text-[11px] font-black uppercase italic">${g.name}</span><span class="text-[10px] text-onyx-600">${g.jid}</span></div>`).join('') || '<p class="text-[10px] text-onyx-800 italic uppercase">No Clusters Found</p>'}</div>`;
+        }
+
+        // --- BROADCAST ---
+        function setBroadcastType(type) {
+            broadcastTarget = type; selectedTargets = [];
+            document.querySelectorAll('#tab-broadcast button[id^="bc-"]').forEach(b => b.classList.remove('active', 'bg-white/5', 'border-zenith'));
+            const btn = document.getElementById('bc-' + type.replace('_', '-'));
+            if (btn) btn.classList.add('active', 'bg-white/5', 'border-zenith');
+            document.getElementById('bc-selection-box').classList.toggle('hidden', type === 'all_groups');
+            updateBroadcastTargets();
+        }
+
+        async function updateBroadcastTargets() {
+            if (broadcastTarget === 'all_groups') return;
+            const res = await fetch(broadcastTarget === 'selected_groups' ? '/api/groups' : '/api/users'); const data = await res.json();
+            document.getElementById('bc-targets-list').innerHTML = data.map(t => {
+                const id = t.id || t.jid; const name = t.name || 'Unidentified'; const isSel = selectedTargets.includes(id);
+                return `<div onclick="toggleBcTarget('${id}')" class="p-5 rounded-2xl border ${isSel ? 'border-zenith bg-zenith/10' : 'border-white/5 bg-white/5'} cursor-pointer transition-all flex justify-between items-center"><span class="text-[10px] font-black uppercase italic truncate max-w-[200px]">${name}</span>${isSel ? '<i data-lucide="check-circle" class="w-4 h-4 text-zenith"></i>' : ''}</div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        async function selectAllTargets(select) {
+            if (select) { const res = await fetch(broadcastTarget === 'selected_groups' ? '/api/groups' : '/api/users'); const data = await res.json(); selectedTargets = data.map(t => t.id || t.jid); }
+            else { selectedTargets = []; }
+            updateBroadcastTargets();
+        }
+
+        function toggleBcTarget(id) {
+            if (selectedTargets.includes(id)) selectedTargets = selectedTargets.filter(t => t !== id);
+            else selectedTargets.push(id);
+            updateBroadcastTargets();
+        }
+
+        async function executeBroadcast() {
+            const message = document.getElementById('bc-message').value; const imageUrl = document.getElementById('bc-image-url').value;
+            if (!message) return Swal.fire('Error', 'Payload empty.', 'error');
+            const res = await fetch('/api/broadcast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target: broadcastTarget, targets: selectedTargets, message, imageUrl }) });
+            const data = await res.json(); if (data.success) { isBroadcasting = true; Swal.fire({ title: 'Transmission Started', text: `Broadcasting to ${data.total} targets...`, icon: 'info', toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 }); }
+        }
+
+        // --- GROUPS ---
+        async function syncAllGroups() {
+            Swal.fire({ title: 'Discovering Subjects...', didOpen: () => Swal.showLoading() });
+            const res = await fetch('/api/groups/sync', { method: 'POST' }); const data = await res.json();
+            Swal.fire('Discovery Complete', `${data.count} subjects identified.`, 'success'); refreshData('groups');
+        }
+
+        async function updateGroupList() {
+            const res = await fetch('/api/groups'); const groups = await res.json();
+            document.getElementById('group-list').innerHTML = groups.map(g => `
+                <div class="zen-glass p-12 rounded-[4rem] space-y-10 border border-white/5">
+                    <div class="flex justify-between items-start"><div><h4 class="text-3xl font-black italic uppercase tracking-tighter truncate max-w-[350px] font-outfit">${g.name || 'UNIDENTIFIED CLUSTER'}</h4><p class="text-[9px] text-onyx-600 font-black uppercase tracking-widest mt-1">${g.jid}</p></div><div class="w-4 h-4 bg-emerald-500 rounded-full shadow-[0_0_20px_#10b981] animate-pulse"></div></div>
+                    <div class="grid grid-cols-2 gap-6"><button class="p-6 rounded-3xl bg-black/40 border border-white/5 text-[10px] font-black uppercase tracking-widest">Link ACTIVE</button><button class="p-6 rounded-3xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-[10px] font-black uppercase tracking-widest">Terminate</button></div>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+
+        // --- ECONOMY ---
+        async function updateEconomy() {
+            const mRes = await fetch('/api/market'); const market = await mRes.json();
+            const bRes = await fetch('/api/bounties'); const bounties = await bRes.json();
+            document.getElementById('market-list').innerHTML = market.map((m, i) => `<div class="flex justify-between items-center p-6 bg-white/5 rounded-3xl border border-white/5 group"><div class="flex items-center gap-4"><span class="text-2xl">${m.emoji || '📦'}</span><div><p class="text-sm font-black italic uppercase">${m.name}</p><p class="text-[9px] text-emerald-400 font-bold uppercase tracking-widest font-outfit">Rp ${m.price.toLocaleString()}</p></div></div><button onclick="deleteMarket(${i})" class="p-4 bg-rose-500/10 text-rose-500 rounded-2xl opacity-0 group-hover:opacity-100 transition-all"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+            document.getElementById('bounty-list').innerHTML = Object.entries(bounties).map(([jid, val]) => `<div class="flex justify-between items-center p-6 bg-white/5 rounded-3xl border border-white/5"><div><p class="text-sm font-black italic uppercase">ID: ${jid}</p><p class="text-[9px] text-rose-400 font-bold uppercase tracking-widest font-outfit">Reward: ${val.reward}</p></div><button onclick="deleteBounty('${jid}')" class="p-4 bg-rose-500/10 text-rose-500 rounded-2xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+            lucide.createIcons();
+        }
+
+        async function injectMarketAsset() {
+            const { value: formValues } = await Swal.fire({ title: 'Market Injection', html: '<input id="swal-name" class="swal2-input" placeholder="Asset Name"><input id="swal-price" class="swal2-input" placeholder="Price (Rp)"><input id="swal-emoji" class="swal2-input" placeholder="Emoji">', background: '#111', color: '#fff', preConfirm: () => ({ name: document.getElementById('swal-name').value, price: parseInt(document.getElementById('swal-price').value), emoji: document.getElementById('swal-emoji').value }) });
+            if (formValues && formValues.name) { await fetch('/api/market', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formValues) }); updateEconomy(); }
+        }
+
+        async function deleteMarket(i) { await fetch(`/api/market/${i}`, { method: 'DELETE' }); updateEconomy(); }
+        async function deleteBounty(jid) { await fetch(`/api/bounties/${jid}`, { method: 'DELETE' }); updateEconomy(); }
+
+        // --- UTILS ---
+        function changeColor(hex) { document.documentElement.style.setProperty('--zenith-color', hex); refreshData(); }
+        function initCharts(data) {}
+        setInterval(() => refreshData(), 5000);
+        refreshData(); showTab('overview');
+    </script>
+</body>
+</html>
